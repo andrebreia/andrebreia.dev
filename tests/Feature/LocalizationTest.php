@@ -18,7 +18,7 @@ function localizationXPath(string $html): DOMXPath
 
 it('serves each French translation at its own URL with reciprocal metadata and shared assets', function () {
     $translations = Entry::query()->where('content_language', 'fr')->where('published', true)->get();
-    expect($translations)->toHaveCount(19);
+    expect($translations)->toHaveCount(20);
     $sitemap = $this->get('/sitemap-0.xml')->assertOk();
 
     foreach ($translations as $entry) {
